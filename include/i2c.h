@@ -35,10 +35,12 @@
  */
 typedef enum
 {
-    READ  = 1, /* The following operations are
-                  for read. */
-    WRITE = 0, /* The following operations are
-                  for write. */
+    /* The following operations are
+       for read. */
+    READ  = 1,
+    /* The following operations are
+       for write. */
+    WRITE = 0,
 } addr_mode_t;
 
 /**

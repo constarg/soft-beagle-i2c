@@ -26,8 +26,8 @@
 
 #include "am335x_registers.h"
 
-#define SCL_PIN (6)
-#define SDA_PIN (7)
+#define SCL_PIN (6U)
+#define SDA_PIN (7U)
 
 void
 i2c_start(void)
@@ -50,12 +50,12 @@ i2c_stop(void)
 void
 i2c_init(void)
 {
-    g_cm_per_registers->cm_per_gpio1_clkctrl &= ~(0x3U << 0);
-    g_cm_per_registers->cm_per_gpio1_clkctrl |= (0x2 << 0);
+    g_cm_per_registers->cm_per_gpio1_clkctrl &= ~(0x3U << 0U);
+    g_cm_per_registers->cm_per_gpio1_clkctrl |= (0x2U << 0U);
 
-    while ((g_cm_per_registers->cm_per_gpio1_clkctrl >> 16) & 0x3U) {}
+    while ((g_cm_per_registers->cm_per_gpio1_clkctrl >> 16U) & 0x3U) {}
 
-    g_gpio1_registers->gpio_ctrl &= ~(1U << 0);
+    g_gpio1_registers->gpio_ctrl &= ~(1U << 0U);
     g_gpio1_registers->gpio_oe &= ~(1U << SCL_PIN);
     g_gpio1_registers->gpio_oe &= ~(1U << SDA_PIN);
 
@@ -101,7 +101,7 @@ i2c_ack(void)
     g_gpio1_registers->gpio_setdataout = (1U << SCL_PIN);
 
     /* Take a sample of the SDA. */
-    sampled_sda = (g_gpio1_registers->gpio_datain >> SDA_PIN) & 0x1;
+    sampled_sda = (g_gpio1_registers->gpio_datain >> SDA_PIN) & 0x1U;
 
     /* Drop the SCL down again, which completes a clock cycle. */
     g_gpio1_registers->gpio_cleardataout = (1U << SCL_PIN);
